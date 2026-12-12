@@ -1,0 +1,6 @@
+{
+  "name": "itsdesignsocial",
+  "description": "Web design, UI/UX, software development, and digital marketing studio for ambitious local brands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

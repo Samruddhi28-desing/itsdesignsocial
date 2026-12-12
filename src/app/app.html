@@ -1,0 +1,27 @@
+<app-navbar />
+
+<main>
+  <app-hero [isDark]="isDark()" (toggleTheme)="toggleTheme()" />
+  <app-clients-section />
+  <app-work-section />
+  <app-services-section (selectPackage)="onSelectPackage($event)" />
+  <app-case-studies-section (openCase)="openCaseStudy($event)" />
+  <app-about-process-reviews />
+  <app-contact-footer
+    [preselectedService]="selectedService()"
+    [isDark]="isDark()"
+    (toggleTheme)="toggleTheme()"
+  />
+</main>
+
+<app-studio-popup
+  [popup]="activePopup()"
+  (dismiss)="dismissPopup()"
+  (action)="handlePopupAction($event)"
+/>
+
+<app-case-viewer-modal
+  [activeSlug]="activeCaseSlug()"
+  (closeViewer)="closeCaseStudy()"
+  (navigate)="navigateCaseStudy($event)"
+/>
