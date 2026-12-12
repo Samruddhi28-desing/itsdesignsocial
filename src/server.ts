@@ -71,7 +71,7 @@ function resolveOrigin(req: Request): string {
 
 function getMeasurementId(): string | null {
   const raw = process.env['GA_MEASUREMENT_ID']?.trim();
-  if (!raw || !/^G-[A-Z0-9]{4,20}$/i.test(raw)) {
+  if (!raw || !/^(G|GT|GTM)-[A-Z0-9]{4,20}$/i.test(raw)) {
     return null;
   }
   return raw.toUpperCase();
@@ -245,11 +245,18 @@ app.use(async (req, res, next) => {
       );
     }
 
-    if (gaId) {
-      headAdditions.push(
-        `<script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(gaId)}"></script>`,
-        `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${escapeHtml(gaId)}',{send_page_view:true,anonymize_ip:true});</script>`,
-      );
+    if (gaId && !html.includes(`id=${gaId}`)) {
+      if (gaId.startsWith('GTM-')) {
+        headAdditions.push(
+          `<script async src="https://www.googletagmanager.com/gtm.js?id=${escapeHtml(gaId)}"></script>`,
+          `<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());</script>`,
+        );
+      } else {
+        headAdditions.push(
+          `<script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(gaId)}"></script>`,
+          `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${escapeHtml(gaId)}',{send_page_view:true,anonymize_ip:true});</script>`,
+        );
+      }
     }
 
     const enrichedHtml = html.includes('</head>')

@@ -55,7 +55,7 @@ export class Analytics {
       if (!response.ok) return;
       const data = (await response.json()) as {measurementId?: string | null};
       const id = data.measurementId?.trim();
-      if (!id || !/^G-[A-Z0-9]{4,20}$/i.test(id)) {
+      if (!id || !/^(G|GT|GTM)-[A-Z0-9]{4,20}$/i.test(id)) {
         return;
       }
       this.injectGtag(id);
