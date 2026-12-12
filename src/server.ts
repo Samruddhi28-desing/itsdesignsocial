@@ -214,32 +214,28 @@ app.use(async (req, res, next) => {
     const gaId = getMeasurementId();
     const verificationToken = getVerificationToken();
 
-    const headAdditions: string[] = [
-      `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
-      `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-      `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`,
-      `<meta property="og:image:alt" content="itsdesignsocial – Web Design, UI/UX and Digital Marketing Studio" />`,
-      `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />`,
-      `<meta name="twitter:image:alt" content="itsdesignsocial – Web Design, UI/UX and Digital Marketing Studio" />`,
-      `<script type="application/ld+json">${JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'itsdesignsocial',
-        url: `${origin}/`,
-        description:
-          'Custom website design, mobile app UI/UX design, web applications, and digital marketing studio for growing brands.',
-        publisher: {
-          '@type': 'ProfessionalService',
-          name: 'itsdesignsocial',
-          url: `${origin}/`,
-          logo: ogImageUrl,
-          image: ogImageUrl,
-          telephone: '+91-86689-29159',
-        },
-      })}</script>`,
-    ];
+    const headAdditions: string[] = [];
 
-    if (verificationToken) {
+    if (!html.includes('rel="canonical"')) {
+      headAdditions.push(`<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
+    }
+    if (!html.includes('property="og:url"')) {
+      headAdditions.push(`<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`);
+    }
+    if (!html.includes('property="og:image"')) {
+      headAdditions.push(
+        `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`,
+        `<meta property="og:image:alt" content="itsdesignsocial – Web Design, UI/UX and Digital Marketing Studio" />`,
+      );
+    }
+    if (!html.includes('name="twitter:image"')) {
+      headAdditions.push(
+        `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />`,
+        `<meta name="twitter:image:alt" content="itsdesignsocial – Web Design, UI/UX and Digital Marketing Studio" />`,
+      );
+    }
+
+    if (verificationToken && !html.includes('name="google-site-verification"')) {
       headAdditions.push(
         `<meta name="google-site-verification" content="${escapeHtml(verificationToken)}" />`,
       );
@@ -259,9 +255,10 @@ app.use(async (req, res, next) => {
       }
     }
 
-    const enrichedHtml = html.includes('</head>')
-      ? html.replace('</head>', `${headAdditions.join('\n')}\n  </head>`)
-      : html;
+    const enrichedHtml =
+      headAdditions.length > 0 && html.includes('</head>')
+        ? html.replace('</head>', `${headAdditions.join('\n')}\n  </head>`)
+        : html;
 
     const headers = new Headers(response.headers);
     headers.delete('content-length');

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://itsdesignsocial.vercel.app/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://itsdesignsocial.vercel.app/assets/aistudio/Itsdesignsocial_Creative_Studio_Logo_1a4893d2.png</image:loc>
+      <image:title>itsdesignsocial Web Design, UI/UX and Digital Marketing Studio Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://itsdesignsocial.vercel.app/assets/clients/satyam-jewellers-logo.png</image:loc>
+      <image:title>Satyam Jewellers Client Brand Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://itsdesignsocial.vercel.app/assets/cases/ecofood-preview.jpg</image:loc>
+      <image:title>EcoFood Mobile Food Ordering App UI/UX Case Study</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://itsdesignsocial.vercel.app/assets/cases/chefconnect-preview.jpg</image:loc>
+      <image:title>ChefConnect Private Chef Booking App UI/UX Case Study</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://itsdesignsocial.vercel.app/assets/cases/journeycraft-preview.jpg</image:loc>
+      <image:title>Journey Craft Travel Booking App UI/UX Case Study</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://itsdesignsocial.vercel.app/assets/cases/smartbites-preview.jpg</image:loc>
+      <image:title>SmartBites Web and Mobile Design System Case Study</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://itsdesignsocial.vercel.app/assets/cases/smartbitesweb-preview.jpg</image:loc>
+      <image:title>SmartBites Responsive Desktop Website Design</image:title>
+    </image:image>
+  </url>
+</urlset>

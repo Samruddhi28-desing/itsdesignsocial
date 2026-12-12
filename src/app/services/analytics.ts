@@ -27,6 +27,7 @@ export class Analytics {
     this.ensureCanonicalUrl();
 
     if (typeof window.gtag === 'function') {
+      this.measurementId = 'G-016T3D8GNQ';
       return;
     }
 
