@@ -231,7 +231,7 @@ import {Analytics} from '../services/analytics';
               class="absolute w-[138px] max-w-none h-auto -left-[49px] -top-[12px] pointer-events-none"
             />
           </span>
-          <span>© 2026 itsdesignsocial · Design · Create · Grow</span>
+          <span>© 2026 itsdesignsocial · Prop. Samruddhi Kulkarni</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-5">
           <a href="#clients" class="no-underline hover:text-[var(--pink)]">Clients</a>

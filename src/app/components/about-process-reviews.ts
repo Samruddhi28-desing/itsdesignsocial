@@ -52,7 +52,7 @@ import {Analytics} from '../services/analytics';
 
           <div class="max-w-[580px]">
             <div class="text-xs font-bold text-[var(--pink)] mb-2">
-              Design · Create · Grow
+              Design · Create · Grow · Prop. Samruddhi Kulkarni
             </div>
             <h2 class="text-[clamp(40px,7vw,84px)] leading-[0.95] mb-4 [text-wrap:balance]">
               About Our Web Design &amp; Marketing Studio
@@ -61,8 +61,9 @@ import {Analytics} from '../services/analytics';
               Small studio, big visuals—big-brand polish without the big-agency drama.
             </p>
             <p class="mb-4">
-              itsdesignsocial helps local and growing businesses turn visitors into paying customers
-              through custom website design, UI/UX engineering, and performance marketing.
+              Led by proprietor <strong>Samruddhi Kulkarni</strong>, itsdesignsocial helps local and
+              growing businesses turn visitors into paying customers through custom website design,
+              UI/UX engineering, and performance marketing.
             </p>
             <p class="mb-6">
               From beauty e-commerce storefronts and fitness clubs to fine jewellery catalogues and
