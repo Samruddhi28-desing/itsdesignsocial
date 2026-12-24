@@ -75,7 +75,7 @@ import {Analytics} from '../services/analytics';
               <div
                 class="border-[3px] border-[var(--ink)] rounded-[20px] px-5 py-3 bg-[var(--card)] shadow-[4px_4px_0_var(--ink)]"
               >
-                <b class="block font-display font-extrabold text-[34px] leading-none tabular-nums">4</b>
+                <b class="block font-display font-extrabold text-[34px] leading-none tabular-nums">5</b>
                 <span class="text-sm font-medium">live client sites</span>
               </div>
               <div

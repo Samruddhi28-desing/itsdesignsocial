@@ -112,6 +112,27 @@ h1, h2, h3, .font-display {
   animation: float-sticker 5.5s ease-in-out infinite;
 }
 
+@keyframes sticker-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.72) rotate(var(--r, 0deg));
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.06) rotate(var(--r, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--r, 0deg));
+  }
+}
+
+.animate-float-sticker-pop {
+  animation:
+    sticker-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--pop-delay, 0s) backwards,
+    float-sticker 5.5s ease-in-out calc(var(--pop-delay, 0s) + 0.55s) infinite;
+}
+
 @keyframes marquee-scroll {
   to {
     transform: translateX(-50%);

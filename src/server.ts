@@ -22,6 +22,10 @@ const CASE_IMAGES = [
     title: 'Satyam Jewellers Client Brand Logo',
   },
   {
+    loc: '/assets/aistudio/Dreambig_Fitness__1ee97ac7_1ee97ac7.PNG',
+    title: 'Dream Big Fitness Client Brand Logo',
+  },
+  {
     loc: '/assets/cases/ecofood-preview.jpg',
     title: 'EcoFood Mobile Food Ordering App UI/UX Case Study',
   },

@@ -152,6 +152,25 @@ export const CLIENT_PROJECTS: ClientProject[] = [
     tileBg: '#8a5230',
     tileText: '#fff1e0',
   },
+  {
+    id: 'dreambig',
+    name: 'Dream Big Fitness',
+    domain: 'dreambigfitness.in',
+    url: 'https://www.dreambigfitness.in/',
+    category: 'Local Brands',
+    heroTitleLines: ['DREAM BIG', 'FITNESS'],
+    tagline: 'better results. better choices. a stronger you.',
+    description:
+      'A high-energy gym website for Sanaswadi’s 22,000 sq. ft. fitness centre featuring imported equipment, CrossFit, Zumba, Yoga, and a 2-Day Free Trial booking flow.',
+    deliverables: ['Web design', 'Local SEO', 'Free trial booking'],
+    outcome: 'Live 2-Day Free Trial booking & local search ready',
+    themeBg: '#1c0f0c',
+    themeText: '#ffffff',
+    blobA: '#c84b18',
+    blobB: '#26a9bd',
+    tileBg: '#c84b18',
+    tileText: '#ffffff',
+  },
 ];
 
 export const STUDIO_SERVICES: StudioService[] = [

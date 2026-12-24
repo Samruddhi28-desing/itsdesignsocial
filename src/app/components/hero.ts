@@ -64,21 +64,22 @@ import {Analytics} from '../services/analytics';
             class="order-1 lg:order-2 relative max-w-[330px] sm:max-w-[420px] w-full mx-auto"
             aria-label="Our featured client brands"
           >
-            <div class="relative aspect-[1/1.05] w-full">
+            <div class="relative aspect-[1/1.18] w-full">
               @for (proj of projects; track proj.id; let idx = $index) {
                 <a
                   [href]="proj.url"
                   target="_blank"
                   rel="noopener noreferrer"
                   (click)="trackBrandTile(proj.name, proj.domain)"
-                  class="absolute w-[47%] aspect-[1/0.85] border-[3px] border-[var(--ink)] rounded-[24px] shadow-[6px_6px_0_var(--ink)] grid place-items-center text-center font-display font-extrabold text-[clamp(17px,2.3vw,26px)] leading-none p-3 no-underline animate-float-sticker hover:scale-105 transition-transform"
+                  class="absolute w-[45%] aspect-[1/0.66] border-[3px] border-[var(--ink)] rounded-[22px] shadow-[6px_6px_0_var(--ink)] grid place-items-center text-center font-display font-extrabold text-[clamp(14px,1.9vw,21px)] leading-[1.08] p-2.5 no-underline animate-float-sticker-pop hover:scale-105 hover:z-20 transition-transform"
+                  [class.z-10]="idx === 4"
                   [style.background-color]="proj.tileBg"
                   [style.color]="proj.tileText"
                   [style.--r]="tilePositions[idx].rotate"
+                  [style.--pop-delay]="tilePositions[idx].popDelay"
                   [style.left]="tilePositions[idx].left"
                   [style.right]="tilePositions[idx].right"
                   [style.top]="tilePositions[idx].top"
-                  [style.animation-delay]="tilePositions[idx].delay"
                 >
                   {{ proj.name }}
                 </a>
@@ -86,16 +87,16 @@ import {Analytics} from '../services/analytics';
             </div>
 
             <span
-              class="hidden sm:inline-block absolute right-1 -top-4 font-display font-extrabold text-[17px] border-[3px] border-[var(--ink)] rounded-full px-4 py-1.5 shadow-[4px_4px_0_var(--ink)] bg-[var(--but)] text-[#1b0f3a] animate-float-sticker z-10"
-              style="--r: 8deg"
+              class="hidden sm:inline-block absolute right-1 -top-5 font-display font-extrabold text-[17px] border-[3px] border-[var(--ink)] rounded-full px-4 py-1.5 shadow-[4px_4px_0_var(--ink)] bg-[var(--but)] text-[#1b0f3a] animate-float-sticker-pop z-10"
+              style="--r: 8deg; --pop-delay: 0.45s"
             >
               hello ✦
             </span>
             <span
-              class="hidden sm:inline-block absolute left-[24%] -bottom-3 font-display font-extrabold text-[17px] border-[3px] border-[var(--ink)] rounded-full px-4 py-1.5 shadow-[4px_4px_0_var(--ink)] bg-[var(--sky)] text-[#1b0f3a] animate-float-sticker z-10"
-              style="--r: -7deg; animation-delay: -1.5s"
+              class="hidden sm:inline-block absolute left-[28%] -bottom-4 font-display font-extrabold text-[17px] border-[3px] border-[var(--ink)] rounded-full px-4 py-1.5 shadow-[4px_4px_0_var(--ink)] bg-[var(--sky)] text-[#1b0f3a] animate-float-sticker-pop z-10"
+              style="--r: -6deg; --pop-delay: 0.52s"
             >
-              4 live sites ✦
+              5 live sites ✦
             </span>
           </div>
         </div>
@@ -134,10 +135,11 @@ export class Hero {
   ];
 
   readonly tilePositions = [
-    {left: '0%', right: 'auto', top: '2%', rotate: '-6deg', delay: '0s'},
-    {left: 'auto', right: '0%', top: '12%', rotate: '5deg', delay: '-2s'},
-    {left: '3%', right: 'auto', top: '52%', rotate: '4deg', delay: '-3.5s'},
-    {left: 'auto', right: '2%', top: '62%', rotate: '-5deg', delay: '-1s'},
+    {left: '0%', right: 'auto', top: '2%', rotate: '-5deg', popDelay: '0s'},
+    {left: 'auto', right: '0%', top: '4%', rotate: '4deg', popDelay: '0.1s'},
+    {left: '1%', right: 'auto', top: '64%', rotate: '4deg', popDelay: '0.2s'},
+    {left: 'auto', right: '1%', top: '66%', rotate: '-5deg', popDelay: '0.3s'},
+    {left: '27.5%', right: 'auto', top: '34%', rotate: '-2deg', popDelay: '0.38s'},
   ];
 
   readonly marqueeTrack = Array.from({length: 12}).flatMap(() => [
